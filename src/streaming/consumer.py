@@ -1,6 +1,7 @@
 import json
-import requests
+
 import redis
+import requests
 from kafka import KafkaConsumer
 
 TOPIC = "transactions"

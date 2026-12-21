@@ -1,0 +1,371 @@
+{
+  "metadata": {
+    "n_train_rows": 472432,
+    "n_monitored_features": 20,
+    "n_bins": 10,
+    "note": "Aggregated training-set histogram summaries only; no raw rows."
+  },
+  "score_distribution": {
+    "feature_type": "continuous",
+    "bin_edges": [
+      6.1e-05,
+      0.032134,
+      0.054436,
+      0.078498,
+      0.106078,
+      0.138542,
+      0.179712,
+      0.236365,
+      0.330588,
+      0.52122,
+      0.99986
+    ],
+    "bin_proportions": [
+      0.100002,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.100002
+    ],
+    "missing_rate": 0.0,
+    "mean": 0.213454,
+    "std": 0.214118
+  },
+  "features": {
+    "V258": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        2.0,
+        66.0
+      ],
+      "bin_proportions": [
+        2.9e-05,
+        0.865206,
+        0.134765
+      ],
+      "missing_rate": 0.778521,
+      "mean": 1.343464,
+      "std": 2.003425,
+      "importance": 0.144664
+    },
+    "V70": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        6.0
+      ],
+      "bin_proportions": [
+        0.619806,
+        0.380194
+      ],
+      "missing_rate": 0.130789,
+      "mean": 0.407006,
+      "std": 0.554243,
+      "importance": 0.097681
+    },
+    "V91": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        6.0
+      ],
+      "bin_proportions": [
+        0.609374,
+        0.390626
+      ],
+      "missing_rate": 0.151152,
+      "mean": 0.419714,
+      "std": 0.561951,
+      "importance": 0.079895
+    },
+    "V201": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        55.0
+      ],
+      "bin_proportions": [
+        0.068069,
+        0.931931
+      ],
+      "missing_rate": 0.762577,
+      "mean": 1.160218,
+      "std": 1.427065,
+      "importance": 0.079847
+    },
+    "V158": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        24.0
+      ],
+      "bin_proportions": [
+        0.264942,
+        0.735058
+      ],
+      "missing_rate": 0.860994,
+      "mean": 0.835026,
+      "std": 0.729631,
+      "importance": 0.030501
+    },
+    "V294": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        1286.0
+      ],
+      "bin_proportions": [
+        0.879801,
+        0.120199
+      ],
+      "missing_rate": 1.7e-05,
+      "mean": 2.318648,
+      "std": 39.608362,
+      "importance": 0.030379
+    },
+    "card6_debit": {
+      "feature_type": "binary",
+      "bin_edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "bin_proportions": [
+        0.255192,
+        0.744808
+      ],
+      "missing_rate": 0.0,
+      "mean": 0.744808,
+      "std": 0.435969,
+      "importance": 0.016338
+    },
+    "C8": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        3331.0
+      ],
+      "bin_proportions": [
+        0.75736,
+        0.24264
+      ],
+      "missing_rate": 0.0,
+      "mean": 5.110992,
+      "std": 94.517583,
+      "importance": 0.014556
+    },
+    "V295": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        928.0
+      ],
+      "bin_proportions": [
+        1.0
+      ],
+      "missing_rate": 1.7e-05,
+      "mean": 1.430361,
+      "std": 25.906479,
+      "importance": 0.013474
+    },
+    "C14": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        5.0,
+        1429.0
+      ],
+      "bin_proportions": [
+        0.060932,
+        0.542472,
+        0.158618,
+        0.118195,
+        0.119784
+      ],
+      "missing_rate": 0.0,
+      "mean": 8.266002,
+      "std": 49.233883,
+      "importance": 0.011227
+    },
+    "V102": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1285.0
+      ],
+      "bin_proportions": [
+        1.0
+      ],
+      "missing_rate": 0.000523,
+      "mean": 1.819569,
+      "std": 35.866021,
+      "importance": 0.01102
+    },
+    "id_32": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        24.0,
+        32.0
+      ],
+      "bin_proportions": [
+        0.001093,
+        0.998907
+      ],
+      "missing_rate": 0.868334,
+      "mean": 26.51692,
+      "std": 3.739192,
+      "importance": 0.010232
+    },
+    "V308": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        63.0,
+        210.949997,
+        108800.0
+      ],
+      "bin_proportions": [
+        0.799798,
+        0.10012,
+        0.100082
+      ],
+      "missing_rate": 1.7e-05,
+      "mean": 229.801314,
+      "std": 3015.636571,
+      "importance": 0.00943
+    },
+    "V128": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        42.950001,
+        156.0,
+        160000.0
+      ],
+      "bin_proportions": [
+        0.799977,
+        0.099713,
+        0.10031
+      ],
+      "missing_rate": 0.000523,
+      "mean": 203.356821,
+      "std": 3004.033982,
+      "importance": 0.00816
+    },
+    "card6_credit": {
+      "feature_type": "binary",
+      "bin_edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "bin_proportions": [
+        0.747513,
+        0.252487
+      ],
+      "missing_rate": 0.0,
+      "mean": 0.252487,
+      "std": 0.434439,
+      "importance": 0.00788
+    },
+    "M4_nan": {
+      "feature_type": "binary",
+      "bin_edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "bin_proportions": [
+        0.523946,
+        0.476054
+      ],
+      "missing_rate": 0.0,
+      "mean": 0.476054,
+      "std": 0.499426,
+      "importance": 0.007032
+    },
+    "V29": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "bin_proportions": [
+        0.623745,
+        0.376255
+      ],
+      "missing_rate": 0.128874,
+      "mean": 0.386895,
+      "std": 0.510506,
+      "importance": 0.007016
+    },
+    "V312": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        22.268499,
+        107.949997,
+        55125.0
+      ],
+      "bin_proportions": [
+        0.799997,
+        0.099057,
+        0.100945
+      ],
+      "missing_rate": 1.7e-05,
+      "mean": 39.261609,
+      "std": 177.550644,
+      "importance": 0.006824
+    },
+    "V48": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "bin_proportions": [
+        0.628011,
+        0.371989
+      ],
+      "missing_rate": 0.286467,
+      "mean": 0.382099,
+      "std": 0.507783,
+      "importance": 0.006392
+    },
+    "V315": {
+      "feature_type": "continuous",
+      "bin_edges": [
+        0.0,
+        68.5,
+        4817.470215
+      ],
+      "bin_proportions": [
+        0.899968,
+        0.100032
+      ],
+      "missing_rate": 0.002189,
+      "mean": 26.79216,
+      "std": 116.922519,
+      "importance": 0.005667
+    }
+  }
+}

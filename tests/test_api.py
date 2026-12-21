@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from src.api.main import app
+from src.api.main import THRESHOLD, app
 
 client = TestClient(app)
 
@@ -34,3 +34,23 @@ def test_predict_valid_payload_returns_probability():
 def test_predict_invalid_payload_returns_validation_error():
     response = client.post("/predict", json={"wrong_field": {}})
     assert response.status_code == 422
+
+
+def test_default_threshold_is_cost_optimal():
+    assert THRESHOLD == 0.63
+
+
+def test_metrics_endpoint_exposes_prometheus_series():
+    client.post(
+        "/predict",
+        json={"fields": {"TransactionAmt": 100.0, "card1": 4663, "ProductCD": "W"}},
+    )
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    text = response.text
+    assert "fraud_api_requests_total" in text
+    assert "fraud_api_request_latency_seconds" in text
+    assert "fraud_prediction_probability" in text
+    assert "fraud_feature_drift_psi" in text
+    assert "fraud_feature_drift_ks_stat" in text
+    assert "fraud_drift_max_psi" in text

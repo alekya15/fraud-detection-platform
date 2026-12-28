@@ -3,6 +3,7 @@ import os
 import time
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import xgboost as xgb
 from fastapi import FastAPI, Response
@@ -52,6 +53,9 @@ LOW_CARD_COLS = ARTIFACTS["low_card_cols"]
 HIGH_CARD_COLS = ARTIFACTS["high_card_cols"]
 CARD1_AMT_MEAN = ARTIFACTS["card1_amt_mean"]
 CARD1_AMT_STD = ARTIFACTS["card1_amt_std"]
+ONE_HOT_COLS = [
+    c for c in FEATURE_COLUMNS if c.startswith(tuple(f"{col}_" for col in LOW_CARD_COLS))
+]
 
 # Cost-optimal validation threshold (FN cost = 10x FP cost); override via THRESHOLD env var.
 THRESHOLD = float(os.getenv("THRESHOLD", "0.63"))
@@ -104,11 +108,14 @@ class RawTransaction(BaseModel):
 def preprocess(raw: dict) -> pd.DataFrame:
     row = dict(raw)  # work on a copy
 
-    # 1. Frequency-encode high-cardinality columns
+    # 1. Frequency-encode high-cardinality columns (preserve missing as NaN, matching training)
     for col in HIGH_CARD_COLS:
-        value = str(row.get(col))
-        freq_map = HIGH_CARD_FREQ_MAPS.get(col, {})
-        row[f"{col}_freq"] = freq_map.get(value, 0.0)  # unseen category -> 0
+        raw_val = row.get(col)
+        if raw_val is None or (isinstance(raw_val, float) and np.isnan(raw_val)):
+            row[f"{col}_freq"] = np.nan
+        else:
+            freq_map = HIGH_CARD_FREQ_MAPS.get(col, {})
+            row[f"{col}_freq"] = freq_map.get(str(raw_val), 0.0)  # unseen category -> 0
         row.pop(col, None)
 
     # 2. amt_zscore, using this card's training-time mean/std
@@ -130,9 +137,10 @@ def preprocess(raw: dict) -> pd.DataFrame:
     present_low_card = [c for c in LOW_CARD_COLS if c in df_row.columns]
     df_row = pd.get_dummies(df_row, columns=present_low_card, dummy_na=True)
 
-    # 5. Align to the exact training column order; anything missing becomes NaN
-    df_row = df_row.reindex(columns=FEATURE_COLUMNS).astype("float32")
-    return df_row
+    # 5. Align to exact training column order: inactive one-hot dummies must be 0.0 (not NaN)
+    df_row = df_row.reindex(columns=FEATURE_COLUMNS)
+    df_row[ONE_HOT_COLS] = df_row[ONE_HOT_COLS].fillna(0.0)
+    return df_row.astype("float32")
 
 
 def _compute_and_update_drift_gauges() -> dict:

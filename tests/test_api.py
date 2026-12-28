@@ -1,6 +1,8 @@
+import math
+
 from fastapi.testclient import TestClient
 
-from src.api.main import THRESHOLD, app
+from src.api.main import THRESHOLD, app, preprocess
 
 client = TestClient(app)
 
@@ -38,6 +40,14 @@ def test_predict_invalid_payload_returns_validation_error():
 
 def test_default_threshold_is_cost_optimal():
     assert THRESHOLD == 0.63
+
+
+def test_preprocess_matches_training_encoding_for_missing_and_dummies():
+    df_row = preprocess({"TransactionAmt": 250.0, "card1": 4663, "ProductCD": "W"})
+    assert df_row["ProductCD_W"].iloc[0] == 1.0
+    assert df_row["ProductCD_C"].iloc[0] == 0.0
+    assert df_row["card6_debit"].iloc[0] == 0.0
+    assert math.isnan(df_row["DeviceInfo_freq"].iloc[0])
 
 
 def test_metrics_endpoint_exposes_prometheus_series():

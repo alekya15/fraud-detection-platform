@@ -21,11 +21,11 @@ SHIFTED_FEATURES = ("V258", "V70", "V201", "C8")
 
 
 def load_sample_rows(n_rows: int = 200) -> list[dict]:
-    tx = pd.read_csv(DATA_DIR / "train_transaction.csv", nrows=50000).sample(
-        n=n_rows, random_state=42
-    )
+    tx = pd.read_csv(DATA_DIR / "train_transaction.csv")
+    tx["card1_txn_count"] = tx.groupby("card1")["TransactionID"].transform("count")
+    tx_sample = tx.sample(n=n_rows, random_state=42)
     ident = pd.read_csv(DATA_DIR / "train_identity.csv")
-    df = tx.merge(ident, on="TransactionID", how="left")
+    df = tx_sample.merge(ident, on="TransactionID", how="left")
     records = []
     for _, row in df.iterrows():
         cleaned = {k: (None if pd.isna(v) else v) for k, v in row.to_dict().items()}
